@@ -1,26 +1,15 @@
-function subarraySum(nums, k) {
-    const map = new Map();
-    map.set(0, 1); // empty prefix sums to 0, occurs once
-    
-    let sum = 0;
-    let count = 0;
-    
+function twoSum(nums, target) {
     for (let i = 0; i < nums.length; i++) {
-        sum += nums[i];
-        
-        // If (sum - k) has occurred before, those are valid subarrays
-        if (map.has(sum - k)) {
-            count += map.get(sum - k);
+        for (let j = i + 1; j < nums.length; j++) {
+            if (nums[i] + nums[j] === target) {
+                return [i, j];
+            }
         }
-        
-        // Record current prefix sum
-        map.set(sum, (map.get(sum) || 0) + 1);
     }
-    
-    return count;
+    return [];
 }
 
-const nums = [1, 1, 1];
-const k = 2;
+const nums = [2, 7, 11, 15];
+const target = 9;
 
-console.log(subarraySum(nums, k));
+console.log(twoSum(nums, target));

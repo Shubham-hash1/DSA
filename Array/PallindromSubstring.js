@@ -32,4 +32,36 @@ function longestPalindrome(s) {
 }
 
 // Example:
-console.log(longestPalindrome("babad")); // Output: "bab" or "aba"
+console.log(longestPalindrome("babad"));
+
+// alternate 
+
+function countSubstrings(st) {
+    if (!st) return 0;
+    let totalCount = 0;
+
+    // Helper function to expand outward and count valid palindromes
+    function expandAndCount(left, right) {
+        let count = 0;
+        // Expand outward as long as characters match and boundaries are valid
+        while (left >= 0 && right < st.length && st[left] === st[right]) {
+            count++; // Found a valid palindrome!
+            left--;  // Move left pointer outward
+            right++; // Move right pointer outward
+        }
+        return count;
+    }
+
+    for (let i = 0; i < st.length; i++) {
+        // Case 1: Odd length palindromes (e.g., center is "a")
+        totalCount += expandAndCount(i, i);
+        
+        // Case 2: Even length palindromes (e.g., center is between "a" and "a")
+        totalCount += expandAndCount(i, i + 1);
+    }
+
+    return totalCount;
+}
+
+console.log(countSubstrings("abc")); // Output: 3
+console.log(countSubstrings("aaa")); // Output: 6
